@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<head>
+    <title>Kalkulator Sederhana</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        #calculator { display: inline-block; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        input { width: 95%; margin-bottom: 10px; font-size: 20px; padding: 5px; text-align: right; }
+        button { width: 40px; height: 40px; font-size: 16px; margin: 2px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div id="calculator">
+    <input type="text" id="display" disabled>
+    <br>
+    <button onclick="isi('7')">7</button>
+    <button onclick="isi('8')">8</button>
+    <button onclick="isi('9')">9</button>
+    <button onclick="isi('/')">/</button>
+    <br>
+    <button onclick="isi('4')">4</button>
+    <button onclick="isi('5')">5</button>
+    <button onclick="isi('6')">6</button>
+    <button onclick="isi('*')">*</button>
+    <br>
+    <button onclick="isi('1')">1</button>
+    <button onclick="isi('2')">2</button>
+    <button onclick="isi('3')">3</button>
+    <button onclick="isi('-')">-</button>
+    <br>
+    <button onclick="hapus()">C</button>
+    <button onclick="isi('0')">0</button>
+    <button onclick="hitung()">=</button>
+    <button onclick="isi('+')">+</button>
+</div>
+
+<script>
+    // Memasukkan angka atau operator ke layar
+    function isi(nilai) {
+        document.getElementById('display').value += nilai;
+    }
+
+    // Menghapus isi layar
+    function hapus() {
+        document.getElementById('display').value = '';
+    }
+
+    // Menghitung hasil operasi matematika
+    function hitung() {
+        try {
+            let layar = document.getElementById('display');
+            layar.value = eval(layar.value);
+        } catch(error) {
+            document.getElementById('display').value = 'Error';
+        }
+    }
+</script>
+
+</body>
+</html>
